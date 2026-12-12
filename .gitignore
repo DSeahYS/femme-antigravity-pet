@@ -1,0 +1,13 @@
+# Compiled desktop executable (built locally via build.ps1)
+app/*.exe
+app/*.pdb
+
+# Optional temporary input and scratch files
+assets/custom-source.png
+assets/temp-*
+
+# Local runtime and OS artifacts
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

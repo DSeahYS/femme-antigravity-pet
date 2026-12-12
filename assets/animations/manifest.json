@@ -1,0 +1,815 @@
+{
+    "clips":  [
+                  {
+                      "id":  "7tv_femme_dance1",
+                      "style":  "animated",
+                      "moods":  [
+                                    "celebrate",
+                                    "happy",
+                                    "command"
+                                ],
+                      "emotions":  [
+                                       "completed",
+                                       "celebrating"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_dance1.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_dance",
+                      "style":  "animated",
+                      "moods":  [
+                                    "action",
+                                    "coding",
+                                    "celebrate"
+                                ],
+                      "emotions":  [
+                                       "coding",
+                                       "executing"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_dance.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_wide_dance",
+                      "style":  "animated",
+                      "moods":  [
+                                    "celebrate",
+                                    "action"
+                                ],
+                      "emotions":  [
+                                       "celebrating",
+                                       "completed"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_wide_dance.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_jam",
+                      "style":  "animated",
+                      "moods":  [
+                                    "action",
+                                    "coding"
+                                ],
+                      "emotions":  [
+                                       "coding",
+                                       "executing",
+                                       "testing"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_jam.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_smug_sway",
+                      "style":  "animated",
+                      "moods":  [
+                                    "idle",
+                                    "ready",
+                                    "sleep"
+                                ],
+                      "emotions":  [
+                                       "idle",
+                                       "resting",
+                                       "ready"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_smug_sway.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_vibe_guns",
+                      "style":  "animated",
+                      "moods":  [
+                                    "happy",
+                                    "celebrate",
+                                    "idle"
+                                ],
+                      "emotions":  [
+                                       "completed",
+                                       "greet",
+                                       "ready"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_vibe_guns.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_vibe_calm",
+                      "style":  "animated",
+                      "moods":  [
+                                    "idle",
+                                    "ready",
+                                    "sleep"
+                                ],
+                      "emotions":  [
+                                       "idle",
+                                       "ready",
+                                       "resting"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_vibe_calm.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_shocked",
+                      "style":  "animated",
+                      "moods":  [
+                                    "search",
+                                    "command",
+                                    "alert"
+                                ],
+                      "emotions":  [
+                                       "searching",
+                                       "verifying",
+                                       "needs_input"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_shocked.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_vibe_fast",
+                      "style":  "animated",
+                      "moods":  [
+                                    "action",
+                                    "coding"
+                                ],
+                      "emotions":  [
+                                       "coding",
+                                       "building",
+                                       "executing"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_vibe_fast.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_cheers",
+                      "style":  "animated",
+                      "moods":  [
+                                    "idle",
+                                    "ready",
+                                    "happy"
+                                ],
+                      "emotions":  [
+                                       "ready",
+                                       "idle",
+                                       "resting"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_cheers.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_cheers_close",
+                      "style":  "animated",
+                      "moods":  [
+                                    "celebrate",
+                                    "happy"
+                                ],
+                      "emotions":  [
+                                       "completed",
+                                       "celebrating",
+                                       "greet"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_cheers_close.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_puke",
+                      "style":  "animated",
+                      "moods":  [
+                                    "error",
+                                    "alert"
+                                ],
+                      "emotions":  [
+                                       "error",
+                                       "blocked"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_puke.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_deception",
+                      "style":  "animated",
+                      "moods":  [
+                                    "thinking",
+                                    "command"
+                                ],
+                      "emotions":  [
+                                       "thinking",
+                                       "planning",
+                                       "needs_input"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_deception.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_sing",
+                      "style":  "animated",
+                      "moods":  [
+                                    "idle",
+                                    "sleep",
+                                    "ready"
+                                ],
+                      "emotions":  [
+                                       "idle",
+                                       "resting",
+                                       "background"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_sing.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_scheme_point",
+                      "style":  "animated",
+                      "moods":  [
+                                    "thinking",
+                                    "action"
+                                ],
+                      "emotions":  [
+                                       "thinking",
+                                       "planning",
+                                       "executing"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_scheme_point.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_jam_head",
+                      "style":  "animated",
+                      "moods":  [
+                                    "action",
+                                    "coding"
+                                ],
+                      "emotions":  [
+                                       "coding",
+                                       "debugging",
+                                       "testing"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_jam_head.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "7tv_femme_bounce",
+                      "style":  "animated",
+                      "moods":  [
+                                    "walk",
+                                    "celebrate",
+                                    "action"
+                                ],
+                      "emotions":  [
+                                       "walk",
+                                       "executing",
+                                       "celebrating"
+                                   ],
+                      "type":  "gif",
+                      "files":  [
+                                    "7tv_femme_bounce.gif"
+                                ],
+                      "frameMs":  90,
+                      "targetHeight":  104
+                  },
+                  {
+                      "id":  "official_render_stand",
+                      "style":  "official",
+                      "moods":  [
+                                    "idle",
+                                    "ready"
+                                ],
+                      "emotions":  [
+                                       "idle",
+                                       "ready",
+                                       "greet"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_render_stand.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  148
+                  },
+                  {
+                      "id":  "official_sheet_front",
+                      "style":  "official",
+                      "moods":  [
+                                    "idle",
+                                    "ready"
+                                ],
+                      "emotions":  [
+                                       "idle",
+                                       "ready",
+                                       "greet"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_sheet_front.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  148
+                  },
+                  {
+                      "id":  "official_sheet_side",
+                      "style":  "official",
+                      "moods":  [
+                                    "walk",
+                                    "action"
+                                ],
+                      "emotions":  [
+                                       "walk",
+                                       "searching",
+                                       "executing"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_sheet_side.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  148
+                  },
+                  {
+                      "id":  "official_sheet_cloaked",
+                      "style":  "official",
+                      "moods":  [
+                                    "thinking",
+                                    "command"
+                                ],
+                      "emotions":  [
+                                       "thinking",
+                                       "planning"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_sheet_cloaked.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  124
+                  },
+                  {
+                      "id":  "official_expr_happy",
+                      "style":  "official",
+                      "moods":  [
+                                    "happy",
+                                    "celebrate"
+                                ],
+                      "emotions":  [
+                                       "celebrating",
+                                       "completed",
+                                       "greet"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_expr_happy.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "official_expr_smug",
+                      "style":  "official",
+                      "moods":  [
+                                    "thinking",
+                                    "ready"
+                                ],
+                      "emotions":  [
+                                       "thinking",
+                                       "planning",
+                                       "ready"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_expr_smug.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "official_expr_tired",
+                      "style":  "official",
+                      "moods":  [
+                                    "sleep",
+                                    "idle"
+                                ],
+                      "emotions":  [
+                                       "resting",
+                                       "sleep",
+                                       "blocked"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_expr_tired.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "official_expr_ecstatic",
+                      "style":  "official",
+                      "moods":  [
+                                    "celebrate",
+                                    "happy"
+                                ],
+                      "emotions":  [
+                                       "celebrating",
+                                       "completed"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_expr_ecstatic.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  96
+                  },
+                  {
+                      "id":  "official_promo_glasses",
+                      "style":  "official",
+                      "moods":  [
+                                    "action",
+                                    "celebrate",
+                                    "ready"
+                                ],
+                      "emotions":  [
+                                       "executing",
+                                       "celebrating",
+                                       "ready"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_promo_glasses.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  136
+                  },
+                  {
+                      "id":  "official_chibi_run",
+                      "style":  "chibi",
+                      "moods":  [
+                                    "walk",
+                                    "action",
+                                    "coding"
+                                ],
+                      "emotions":  [
+                                       "walk",
+                                       "coding",
+                                       "searching",
+                                       "executing"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_chibi_run.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  104
+                  },
+                  {
+                      "id":  "official_wishlist_200k",
+                      "style":  "official",
+                      "moods":  [
+                                    "alert",
+                                    "search",
+                                    "celebrate"
+                                ],
+                      "emotions":  [
+                                       "searching",
+                                       "verifying",
+                                       "celebrating"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_wishlist_200k.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  128
+                  },
+                  {
+                      "id":  "official_wishlist_1m",
+                      "style":  "official",
+                      "moods":  [
+                                    "celebrate",
+                                    "happy"
+                                ],
+                      "emotions":  [
+                                       "celebrating",
+                                       "completed"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "official_wishlist_1m.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  132
+                  },
+                  {
+                      "id":  "chibi_fgd_cheer",
+                      "style":  "chibi",
+                      "moods":  [
+                                    "celebrate",
+                                    "happy"
+                                ],
+                      "emotions":  [
+                                       "celebrating",
+                                       "completed",
+                                       "greet"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "chibi_fgd_cheer.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  102
+                  },
+                  {
+                      "id":  "chibi_ninia_wave",
+                      "style":  "chibi",
+                      "moods":  [
+                                    "command",
+                                    "happy",
+                                    "idle"
+                                ],
+                      "emotions":  [
+                                       "needs_input",
+                                       "greet",
+                                       "ready"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "chibi_ninia_wave.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  104
+                  },
+                  {
+                      "id":  "chibi_shitace_darling",
+                      "style":  "chibi",
+                      "moods":  [
+                                    "happy",
+                                    "celebrate",
+                                    "idle"
+                                ],
+                      "emotions":  [
+                                       "celebrating",
+                                       "greet",
+                                       "idle"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "chibi_shitace_darling.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  98
+                  },
+                  {
+                      "id":  "chibi_soru_curious",
+                      "style":  "fanart",
+                      "moods":  [
+                                    "thinking",
+                                    "search",
+                                    "command"
+                                ],
+                      "emotions":  [
+                                       "thinking",
+                                       "searching",
+                                       "needs_input"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "chibi_soru_curious.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  124
+                  },
+                  {
+                      "id":  "fanart_zhuti_pointing",
+                      "style":  "fanart",
+                      "moods":  [
+                                    "action",
+                                    "command",
+                                    "celebrate"
+                                ],
+                      "emotions":  [
+                                       "executing",
+                                       "needs_input",
+                                       "celebrating"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "fanart_zhuti_pointing.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  136
+                  },
+                  {
+                      "id":  "chibi_seiko_leap",
+                      "style":  "chibi",
+                      "moods":  [
+                                    "celebrate",
+                                    "action"
+                                ],
+                      "emotions":  [
+                                       "celebrating",
+                                       "executing"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "chibi_seiko_leap.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  128
+                  },
+                  {
+                      "id":  "fanart_minji_fullbody",
+                      "style":  "fanart",
+                      "moods":  [
+                                    "idle",
+                                    "walk",
+                                    "ready"
+                                ],
+                      "emotions":  [
+                                       "idle",
+                                       "walk",
+                                       "ready"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "fanart_minji_fullbody.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  148
+                  },
+                  {
+                      "id":  "fanart_rk1z11_pour",
+                      "style":  "fanart",
+                      "moods":  [
+                                    "action",
+                                    "coding"
+                                ],
+                      "emotions":  [
+                                       "coding",
+                                       "executing",
+                                       "testing"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "fanart_rk1z11_pour.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  136
+                  },
+                  {
+                      "id":  "fanart_rednote_spill",
+                      "style":  "fanart",
+                      "moods":  [
+                                    "walk",
+                                    "idle",
+                                    "ready"
+                                ],
+                      "emotions":  [
+                                       "walk",
+                                       "idle",
+                                       "ready"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "fanart_rednote_spill.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  146
+                  },
+                  {
+                      "id":  "fanart_ekrix_rest",
+                      "style":  "fanart",
+                      "moods":  [
+                                    "sleep",
+                                    "idle"
+                                ],
+                      "emotions":  [
+                                       "resting",
+                                       "sleep",
+                                       "background"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "fanart_ekrix_rest.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  112
+                  },
+                  {
+                      "id":  "fanart_osonon_wink",
+                      "style":  "fanart",
+                      "moods":  [
+                                    "idle",
+                                    "happy",
+                                    "ready"
+                                ],
+                      "emotions":  [
+                                       "idle",
+                                       "greet",
+                                       "ready"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "fanart_osonon_wink.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  124
+                  },
+                  {
+                      "id":  "fanart_koko_floating",
+                      "style":  "fanart",
+                      "moods":  [
+                                    "action",
+                                    "coding",
+                                    "celebrate"
+                                ],
+                      "emotions":  [
+                                       "coding",
+                                       "executing",
+                                       "celebrating"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "fanart_koko_floating.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  130
+                  },
+                  {
+                      "id":  "fanart_isotwen_heart",
+                      "style":  "fanart",
+                      "moods":  [
+                                    "happy",
+                                    "celebrate"
+                                ],
+                      "emotions":  [
+                                       "celebrating",
+                                       "completed",
+                                       "greet"
+                                   ],
+                      "type":  "frames",
+                      "files":  [
+                                    "fanart_isotwen_heart.png"
+                                ],
+                      "frameMs":  500,
+                      "targetHeight":  126
+                  }
+              ]
+}
