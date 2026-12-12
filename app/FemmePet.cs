@@ -500,6 +500,8 @@ namespace FemmePet
         private const double DefaultChibiHeight = 90.0;
         private const double ClipRotateSeconds = 10.0;
         private const int DefaultFrameDelayMs = 150;
+        private const int MinFrameDelayMs = 20;
+        private const int MaxFrameDelayMs = 60000;
         private const int PropertyTagFrameDelay = 0x5100;
         private const double IdleToSleepSeconds = 90.0;
         private const double ReadyDurationSeconds = 12.0;
@@ -631,6 +633,15 @@ namespace FemmePet
         private Dictionary<double, MenuItem> _scaleMenuItems = new Dictionary<double, MenuItem>();
         private Dictionary<string, MenuItem> _bubbleMenuItems = new Dictionary<string, MenuItem>(StringComparer.OrdinalIgnoreCase);
         private Dictionary<string, MenuItem> _styleMenuItems = new Dictionary<string, MenuItem>(StringComparer.OrdinalIgnoreCase);
+
+        private static readonly KeyValuePair<string, string>[] StyleMenuOptions = new KeyValuePair<string, string>[]
+        {
+            new KeyValuePair<string, string>("mixed", "Style: GIF-First Mixed"),
+            new KeyValuePair<string, string>("official", "Style: Official & Game"),
+            new KeyValuePair<string, string>("chibi", "Style: Chibi & Cute"),
+            new KeyValuePair<string, string>("animated", "Style: Animated GIFs Only"),
+            new KeyValuePair<string, string>("fanart", "Style: Illustrations & Cutouts")
+        };
 
         // System Tray Icon & Menu
         private WinForms.NotifyIcon _trayIcon;
@@ -1166,6 +1177,27 @@ namespace FemmePet
             return result;
         }
 
+        private static int ResolveGifFrameDelayMs(byte[] delayBytes, int frameIndex, int safeFallbackMs)
+        {
+            int delayMs = safeFallbackMs;
+            if (delayBytes != null && frameIndex >= 0 && delayBytes.Length >= (frameIndex + 1) * 4)
+            {
+                int rawCentisec = BitConverter.ToInt32(delayBytes, frameIndex * 4);
+                if (rawCentisec > 0)
+                {
+                    long rawMs = (long)rawCentisec * 10L;
+                    delayMs = rawMs >= MinFrameDelayMs
+                        ? (int)Math.Min(rawMs, (long)MaxFrameDelayMs)
+                        : MinFrameDelayMs;
+                }
+            }
+            if (delayMs < MinFrameDelayMs)
+            {
+                delayMs = MinFrameDelayMs;
+            }
+            return delayMs;
+        }
+
         private static void LoadGifFrames(
             string gifPath,
             int fallbackFrameMs,
@@ -1177,6 +1209,10 @@ namespace FemmePet
             {
                 return;
             }
+
+            int safeFallbackMs = fallbackFrameMs > 0
+                ? Math.Max(MinFrameDelayMs, Math.Min(fallbackFrameMs, MaxFrameDelayMs))
+                : DefaultFrameDelayMs;
 
             try
             {
@@ -1203,63 +1239,54 @@ namespace FemmePet
                         delayBytes = null;
                     }
 
-                    for (int i = 0; i < frameCount; i++)
+                    // Reuse one GDI+ surface and MemoryStream across frames to avoid per-frame handle and buffer churn.
+                    using (System.Drawing.Bitmap bmp = new System.Drawing.Bitmap(img.Width, img.Height, System.Drawing.Imaging.PixelFormat.Format32bppArgb))
+                    using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(bmp))
+                    using (MemoryStream ms = new MemoryStream())
                     {
-                        img.SelectActiveFrame(dim, i);
-                        using (System.Drawing.Bitmap bmp = new System.Drawing.Bitmap(img.Width, img.Height, System.Drawing.Imaging.PixelFormat.Format32bppArgb))
+                        g.InterpolationMode = pixelArt
+                            ? System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor
+                            : System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                        g.PixelOffsetMode = pixelArt
+                            ? System.Drawing.Drawing2D.PixelOffsetMode.Half
+                            : System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+                        g.SmoothingMode = pixelArt
+                            ? System.Drawing.Drawing2D.SmoothingMode.None
+                            : System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+
+                        System.Drawing.Rectangle destRect = new System.Drawing.Rectangle(0, 0, img.Width, img.Height);
+
+                        for (int i = 0; i < frameCount; i++)
                         {
-                            using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(bmp))
+                            img.SelectActiveFrame(dim, i);
+                            g.Clear(System.Drawing.Color.Transparent);
+                            g.DrawImage(
+                                img,
+                                destRect,
+                                0,
+                                0,
+                                img.Width,
+                                img.Height,
+                                System.Drawing.GraphicsUnit.Pixel);
+
+                            int delayMs = ResolveGifFrameDelayMs(delayBytes, i, safeFallbackMs);
+
+                            ms.SetLength(0);
+                            ms.Position = 0;
+                            bmp.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+                            ms.Position = 0;
+                            BitmapFrame frame = BitmapFrame.Create(
+                                ms,
+                                BitmapCreateOptions.PreservePixelFormat,
+                                BitmapCacheOption.OnLoad);
+                            if (frame.CanFreeze)
                             {
-                                g.Clear(System.Drawing.Color.Transparent);
-                                g.InterpolationMode = pixelArt
-                                    ? System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor
-                                    : System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-                                g.PixelOffsetMode = pixelArt
-                                    ? System.Drawing.Drawing2D.PixelOffsetMode.Half
-                                    : System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
-                                g.SmoothingMode = pixelArt
-                                    ? System.Drawing.Drawing2D.SmoothingMode.None
-                                    : System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-                                g.DrawImage(
-                                    img,
-                                    new System.Drawing.Rectangle(0, 0, img.Width, img.Height),
-                                    0,
-                                    0,
-                                    img.Width,
-                                    img.Height,
-                                    System.Drawing.GraphicsUnit.Pixel);
+                                frame.Freeze();
                             }
 
-                            using (MemoryStream ms = new MemoryStream())
-                            {
-                                bmp.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
-                                ms.Position = 0;
-                                BitmapFrame frame = BitmapFrame.Create(
-                                    ms,
-                                    BitmapCreateOptions.PreservePixelFormat,
-                                    BitmapCacheOption.OnLoad);
-                                if (frame.CanFreeze)
-                                {
-                                    frame.Freeze();
-                                }
-                                outFrames.Add(frame);
-                            }
+                            outFrames.Add(frame);
+                            outDelaysMs.Add(delayMs);
                         }
-
-                        int delayMs = fallbackFrameMs;
-                        if (delayBytes != null && delayBytes.Length >= (i + 1) * 4)
-                        {
-                            int rawMs = BitConverter.ToInt32(delayBytes, i * 4) * 10;
-                            if (rawMs > 0)
-                            {
-                                delayMs = rawMs;
-                            }
-                        }
-                        if (delayMs <= 0)
-                        {
-                            delayMs = DefaultFrameDelayMs;
-                        }
-                        outDelaysMs.Add(delayMs);
                     }
                 }
             }
@@ -1427,13 +1454,15 @@ namespace FemmePet
 
             MenuItem styleMenu = new MenuItem();
             styleMenu.Header = "Animation Style";
-            AddStyleModeOption(styleMenu, "Style: Mixed (All)", "mixed");
-            AddStyleModeOption(styleMenu, "Style: Official & Game", "official");
-            AddStyleModeOption(styleMenu, "Style: Chibi & Cute", "chibi");
-            AddStyleModeOption(styleMenu, "Style: Animated 7TV GIFs", "animated");
-            if (HasClipsWithStyle("fanart"))
+            bool includeFanart = HasClipsWithStyle("fanart");
+            for (int i = 0; i < StyleMenuOptions.Length; i++)
             {
-                AddStyleModeOption(styleMenu, "Style: Fanart", "fanart");
+                string modeValue = StyleMenuOptions[i].Key;
+                if (string.Equals(modeValue, "fanart", StringComparison.OrdinalIgnoreCase) && !includeFanart)
+                {
+                    continue;
+                }
+                AddStyleModeOption(styleMenu, StyleMenuOptions[i].Value, modeValue);
             }
             menu.Items.Add(styleMenu);
 
@@ -1550,9 +1579,10 @@ namespace FemmePet
             {
                 kv.Value.IsChecked = string.Equals(kv.Key, bubbleMode, StringComparison.OrdinalIgnoreCase);
             }
+            string normalizedStyleMode = NormalizeStyleModeString(styleMode);
             foreach (KeyValuePair<string, MenuItem> kv in _styleMenuItems)
             {
-                kv.Value.IsChecked = string.Equals(kv.Key, styleMode, StringComparison.OrdinalIgnoreCase);
+                kv.Value.IsChecked = string.Equals(kv.Key, normalizedStyleMode, StringComparison.OrdinalIgnoreCase);
             }
         }
 
@@ -1657,13 +1687,15 @@ namespace FemmePet
                 _trayMenu.Items.Add(trayBubbleMenu);
 
                 WinForms.ToolStripMenuItem trayStyleMenu = new WinForms.ToolStripMenuItem("Animation Style");
-                AddTrayStyleOption(trayStyleMenu, "Style: Mixed (All)", "mixed");
-                AddTrayStyleOption(trayStyleMenu, "Style: Official & Game", "official");
-                AddTrayStyleOption(trayStyleMenu, "Style: Chibi & Cute", "chibi");
-                AddTrayStyleOption(trayStyleMenu, "Style: Animated 7TV GIFs", "animated");
-                if (HasClipsWithStyle("fanart"))
+                bool includeFanart = HasClipsWithStyle("fanart");
+                for (int i = 0; i < StyleMenuOptions.Length; i++)
                 {
-                    AddTrayStyleOption(trayStyleMenu, "Style: Fanart", "fanart");
+                    string modeValue = StyleMenuOptions[i].Key;
+                    if (string.Equals(modeValue, "fanart", StringComparison.OrdinalIgnoreCase) && !includeFanart)
+                    {
+                        continue;
+                    }
+                    AddTrayStyleOption(trayStyleMenu, StyleMenuOptions[i].Value, modeValue);
                 }
                 _trayMenu.Items.Add(trayStyleMenu);
 
@@ -1815,9 +1847,10 @@ namespace FemmePet
             {
                 kv.Value.Checked = string.Equals(kv.Key, bubbleMode, StringComparison.OrdinalIgnoreCase);
             }
+            string normalizedStyleMode = NormalizeStyleModeString(styleMode);
             foreach (KeyValuePair<string, WinForms.ToolStripMenuItem> kv in _trayStyleItems)
             {
-                kv.Value.Checked = string.Equals(kv.Key, styleMode, StringComparison.OrdinalIgnoreCase);
+                kv.Value.Checked = string.Equals(kv.Key, normalizedStyleMode, StringComparison.OrdinalIgnoreCase);
             }
         }
 
@@ -2278,6 +2311,31 @@ namespace FemmePet
             return result;
         }
 
+        private AnimationClip PickClipFromPool(List<AnimationClip> pool, AnimationClip currentClip, bool avoidCurrent)
+        {
+            if (pool == null || pool.Count == 0)
+            {
+                return null;
+            }
+            if (avoidCurrent && currentClip != null)
+            {
+                List<AnimationClip> others = new List<AnimationClip>(pool.Count);
+                for (int i = 0; i < pool.Count; i++)
+                {
+                    if (!object.ReferenceEquals(pool[i], currentClip))
+                    {
+                        others.Add(pool[i]);
+                    }
+                }
+                if (others.Count > 0)
+                {
+                    return others[_rng.Next(others.Count)];
+                }
+                return null;
+            }
+            return pool[_rng.Next(pool.Count)];
+        }
+
         private AnimationClip SelectClipForMood(string moodKey, string emotionKey, SpriteStyleMode styleMode, AnimationClip currentClip, bool avoidCurrent)
         {
             List<AnimationClip> matching = GetMatchingClips(moodKey, emotionKey, styleMode);
@@ -2290,23 +2348,48 @@ namespace FemmePet
                 return matching[0];
             }
 
-            if (avoidCurrent && currentClip != null)
+            if (styleMode == SpriteStyleMode.Mixed)
             {
-                List<AnimationClip> others = new List<AnimationClip>();
+                List<AnimationClip> animatedPool = new List<AnimationClip>(matching.Count);
+                List<AnimationClip> staticPool = new List<AnimationClip>(matching.Count);
                 for (int i = 0; i < matching.Count; i++)
                 {
-                    if (!object.ReferenceEquals(matching[i], currentClip))
+                    AnimationClip clip = matching[i];
+                    if (clip.Frames.Count > 1 || string.Equals(clip.Style, "animated", StringComparison.OrdinalIgnoreCase))
                     {
-                        others.Add(matching[i]);
+                        animatedPool.Add(clip);
+                    }
+                    else
+                    {
+                        staticPool.Add(clip);
                     }
                 }
-                if (others.Count > 0)
+
+                if (animatedPool.Count > 0 && staticPool.Count > 0)
                 {
-                    return others[_rng.Next(others.Count)];
+                    // Favor animated GIFs ~80% of the time while sprinkling official/cutout frames ~20%.
+                    bool preferAnimated = (_rng.NextDouble() < 0.80);
+                    List<AnimationClip> chosenPool = preferAnimated ? animatedPool : staticPool;
+                    List<AnimationClip> fallbackPool = preferAnimated ? staticPool : animatedPool;
+
+                    AnimationClip chosen = PickClipFromPool(chosenPool, currentClip, avoidCurrent);
+                    if (chosen != null)
+                    {
+                        return chosen;
+                    }
+
+                    AnimationClip fallback = PickClipFromPool(fallbackPool, currentClip, avoidCurrent);
+                    if (fallback != null)
+                    {
+                        return fallback;
+                    }
+
+                    return chosenPool[_rng.Next(chosenPool.Count)];
                 }
             }
 
-            return matching[_rng.Next(matching.Count)];
+            AnimationClip picked = PickClipFromPool(matching, currentClip, avoidCurrent);
+            return picked != null ? picked : matching[_rng.Next(matching.Count)];
         }
 
         private void RefreshClipForCurrentMood(bool forceSwitch)
@@ -2503,7 +2586,7 @@ namespace FemmePet
                 return DefaultFrameDelayMs;
             }
             int d = clip.FrameDelaysMs[frameIndex];
-            return d > 0 ? d : DefaultFrameDelayMs;
+            return d > 0 ? Math.Max(MinFrameDelayMs, d) : DefaultFrameDelayMs;
         }
 
         private void AdvanceAnimationFrames(double dtSeconds)
